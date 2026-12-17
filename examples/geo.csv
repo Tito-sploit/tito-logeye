@@ -1,0 +1,7 @@
+cidr,label
+203.0.113.0/24,Netherlands/Amsterdam
+198.51.100.0/24,Germany/Frankfurt
+192.0.2.0/24,United-States/Ashburn
+45.0.0.0/8,Singapore/Singapore
+197.32.0.0/16,Egypt/Cairo
+10.0.0.0/8,Office-LAN

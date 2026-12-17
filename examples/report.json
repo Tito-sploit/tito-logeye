@@ -1,0 +1,567 @@
+{
+  "tool": "Tito LogEye",
+  "version": "1.0.0",
+  "generated_at": "2026-12-17T14:55:08+02:00",
+  "host": "modal",
+  "title": "Authentication log review",
+  "client": "Demo Client",
+  "scope": {
+    "files": [
+      {
+        "path": "examples/auth.log",
+        "label": "auth.log",
+        "lines": 91,
+        "parsed": 91,
+        "sha256": "0cc9a755a7da2beb2fdcb1be77607dd7138daaff798902485e0976473e1b2d37",
+        "error": ""
+      },
+      {
+        "path": "examples/access.log",
+        "label": "access.log",
+        "lines": 39,
+        "parsed": 39,
+        "sha256": "0755b3ee505608b0e2a9e111a68e738a393ef5ca83a9094205ef02e283435045",
+        "error": ""
+      }
+    ],
+    "lines": 130,
+    "events": 130,
+    "first_event": "2026-12-10T03:00:00+02:00",
+    "last_event": "2026-12-10T05:00:00+02:00",
+    "since": null,
+    "until": null
+  },
+  "counts": {
+    "failed_auth": 85,
+    "successful_logins": 6,
+    "sudo_failures": 1,
+    "web_rejected": 28,
+    "distinct_sources": 16
+  },
+  "findings": [
+    {
+      "rule": "success-after-failures",
+      "title": "Login to 'deploy' from 45.77.1.9 succeeded after 5 failures",
+      "severity": "critical",
+      "summary": "5 failed logins for 'deploy' from 45.77.1.9 in the 30 minutes before a successful password login. Treat the account as possibly compromised until proven otherwise.",
+      "recommendation": "Reset the account's credentials, review what it did after the login, check for added keys or cron jobs, and require MFA.",
+      "evidence": [
+        {
+          "source": "auth.log",
+          "line": 81,
+          "time": "2026-12-10T04:30:00+02:00",
+          "text": "Dec 10 04:30:00 web01 sshd[1700]: Failed password for deploy from 45.77.1.9 port 48000 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 82,
+          "time": "2026-12-10T04:30:30+02:00",
+          "text": "Dec 10 04:30:30 web01 sshd[1700]: Failed password for deploy from 45.77.1.9 port 48001 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 83,
+          "time": "2026-12-10T04:31:00+02:00",
+          "text": "Dec 10 04:31:00 web01 sshd[1700]: Failed password for deploy from 45.77.1.9 port 48002 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 84,
+          "time": "2026-12-10T04:31:30+02:00",
+          "text": "Dec 10 04:31:30 web01 sshd[1700]: Failed password for deploy from 45.77.1.9 port 48003 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 85,
+          "time": "2026-12-10T04:32:00+02:00",
+          "text": "Dec 10 04:32:00 web01 sshd[1700]: Failed password for deploy from 45.77.1.9 port 48004 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 86,
+          "time": "2026-12-10T04:33:00+02:00",
+          "text": "Dec 10 04:33:00 web01 sshd[1710]: Accepted password for deploy from 45.77.1.9 port 48100 ssh2"
+        }
+      ],
+      "details": {
+        "user": "deploy",
+        "src_ip": "45.77.1.9",
+        "failures_before": 5,
+        "login_method": "password",
+        "location": "Singapore/Singapore"
+      }
+    },
+    {
+      "rule": "distributed-account-attack",
+      "title": "Account admin attacked from 8 addresses",
+      "severity": "high",
+      "summary": "8 failed logins for 'admin' came from 8 distinct addresses within 60 minutes, which points to a distributed attack on one account.",
+      "recommendation": "Check the account's password strength and MFA state, block the source ranges, and consider a temporary AllowUsers restriction.",
+      "evidence": [
+        {
+          "source": "auth.log",
+          "line": 50,
+          "time": "2026-12-10T03:50:00+02:00",
+          "text": "Dec 10 03:50:00 web01 sshd[1500]: Failed password for admin from 45.70.10.9 port 46000 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 51,
+          "time": "2026-12-10T03:50:20+02:00",
+          "text": "Dec 10 03:50:20 web01 sshd[1500]: Failed password for admin from 45.71.11.9 port 46001 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 52,
+          "time": "2026-12-10T03:50:40+02:00",
+          "text": "Dec 10 03:50:40 web01 sshd[1500]: Failed password for admin from 45.72.12.9 port 46002 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 53,
+          "time": "2026-12-10T03:51:00+02:00",
+          "text": "Dec 10 03:51:00 web01 sshd[1500]: Failed password for admin from 45.73.13.9 port 46003 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 54,
+          "time": "2026-12-10T03:51:20+02:00",
+          "text": "Dec 10 03:51:20 web01 sshd[1500]: Failed password for admin from 45.74.14.9 port 46004 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 55,
+          "time": "2026-12-10T03:51:40+02:00",
+          "text": "Dec 10 03:51:40 web01 sshd[1500]: Failed password for admin from 45.75.15.9 port 46005 ssh2"
+        }
+      ],
+      "details": {
+        "user": "admin",
+        "addresses": [
+          "45.70.10.9",
+          "45.71.11.9",
+          "45.72.12.9",
+          "45.73.13.9",
+          "45.74.14.9",
+          "45.75.15.9",
+          "45.76.16.9",
+          "45.77.17.9"
+        ],
+        "failures": 8
+      }
+    },
+    {
+      "rule": "password-spray",
+      "title": "Password spray from 192.0.2.77",
+      "severity": "high",
+      "summary": "192.0.2.77 tried 10 different usernames with few attempts each inside 60 minutes: the pattern of a spray attack rather than a single-account brute force.",
+      "recommendation": "Block the source, enable fail2ban or sshguard with a per-source rule, and review the targeted accounts for weak passwords.",
+      "evidence": [
+        {
+          "source": "auth.log",
+          "line": 59,
+          "time": "2026-12-10T04:10:00+02:00",
+          "text": "Dec 10 04:10:00 web01 sshd[1600]: Failed password for invalid user test0 from 192.0.2.77 port 47000 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 60,
+          "time": "2026-12-10T04:10:06+02:00",
+          "text": "Dec 10 04:10:06 web01 sshd[1600]: Failed password for invalid user test1 from 192.0.2.77 port 47001 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 61,
+          "time": "2026-12-10T04:10:12+02:00",
+          "text": "Dec 10 04:10:12 web01 sshd[1600]: Failed password for invalid user test2 from 192.0.2.77 port 47002 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 62,
+          "time": "2026-12-10T04:10:18+02:00",
+          "text": "Dec 10 04:10:18 web01 sshd[1600]: Failed password for invalid user test3 from 192.0.2.77 port 47003 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 63,
+          "time": "2026-12-10T04:10:24+02:00",
+          "text": "Dec 10 04:10:24 web01 sshd[1600]: Failed password for invalid user test4 from 192.0.2.77 port 47004 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 64,
+          "time": "2026-12-10T04:10:30+02:00",
+          "text": "Dec 10 04:10:30 web01 sshd[1600]: Failed password for invalid user test5 from 192.0.2.77 port 47005 ssh2"
+        }
+      ],
+      "details": {
+        "src_ip": "192.0.2.77",
+        "usernames": [
+          "test0",
+          "test1",
+          "test2",
+          "test3",
+          "test4",
+          "test5",
+          "test6",
+          "test7",
+          "test8",
+          "test9"
+        ],
+        "window_seconds": 3600,
+        "location": "United-States/Ashburn"
+      }
+    },
+    {
+      "rule": "password-spray",
+      "title": "Password spray from 198.51.100.23",
+      "severity": "high",
+      "summary": "198.51.100.23 tried 10 different usernames with few attempts each inside 60 minutes: the pattern of a spray attack rather than a single-account brute force.",
+      "recommendation": "Block the source, enable fail2ban or sshguard with a per-source rule, and review the targeted accounts for weak passwords.",
+      "evidence": [
+        {
+          "source": "auth.log",
+          "line": 38,
+          "time": "2026-12-10T03:40:00+02:00",
+          "text": "Dec 10 03:40:00 web01 sshd[1400]: Failed password for ahmed from 198.51.100.23 port 45000 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 39,
+          "time": "2026-12-10T03:40:12+02:00",
+          "text": "Dec 10 03:40:12 web01 sshd[1400]: Failed password for mona from 198.51.100.23 port 45001 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 40,
+          "time": "2026-12-10T03:40:24+02:00",
+          "text": "Dec 10 03:40:24 web01 sshd[1400]: Failed password for sara from 198.51.100.23 port 45002 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 41,
+          "time": "2026-12-10T03:40:36+02:00",
+          "text": "Dec 10 03:40:36 web01 sshd[1400]: Failed password for omar from 198.51.100.23 port 45003 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 42,
+          "time": "2026-12-10T03:40:48+02:00",
+          "text": "Dec 10 03:40:48 web01 sshd[1400]: Failed password for hassan from 198.51.100.23 port 45004 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 43,
+          "time": "2026-12-10T03:41:00+02:00",
+          "text": "Dec 10 03:41:00 web01 sshd[1400]: Failed password for nour from 198.51.100.23 port 45005 ssh2"
+        }
+      ],
+      "details": {
+        "src_ip": "198.51.100.23",
+        "usernames": [
+          "ahmed",
+          "hala",
+          "hassan",
+          "karim",
+          "mona",
+          "nour",
+          "omar",
+          "salma",
+          "sara",
+          "youssef"
+        ],
+        "window_seconds": 3600,
+        "location": "Germany/Frankfurt"
+      }
+    },
+    {
+      "rule": "ssh-brute-force",
+      "title": "Password guessing from 203.0.113.45",
+      "severity": "high",
+      "summary": "35 failed authentications from 203.0.113.45, 35 of them inside a 10 minute window. 1 username(s) targeted.",
+      "recommendation": "Block the source at the firewall, rate-limit sshd (MaxStartups, fail2ban or sshguard), and disable password authentication in favour of keys.",
+      "evidence": [
+        {
+          "source": "auth.log",
+          "line": 3,
+          "time": "2026-12-10T03:20:00+02:00",
+          "text": "Dec 10 03:20:00 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40000 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 4,
+          "time": "2026-12-10T03:20:09+02:00",
+          "text": "Dec 10 03:20:09 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40001 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 5,
+          "time": "2026-12-10T03:20:18+02:00",
+          "text": "Dec 10 03:20:18 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40002 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 6,
+          "time": "2026-12-10T03:20:27+02:00",
+          "text": "Dec 10 03:20:27 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40003 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 7,
+          "time": "2026-12-10T03:20:36+02:00",
+          "text": "Dec 10 03:20:36 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40004 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 8,
+          "time": "2026-12-10T03:20:45+02:00",
+          "text": "Dec 10 03:20:45 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40005 ssh2"
+        }
+      ],
+      "details": {
+        "src_ip": "203.0.113.45",
+        "failures": 35,
+        "peak_in_window": 35,
+        "window_seconds": 600,
+        "window_start": "2026-12-10T03:20:00+02:00",
+        "window_end": "2026-12-10T03:26:00+02:00",
+        "usernames": [
+          "root"
+        ],
+        "location": "Netherlands/Amsterdam"
+      }
+    },
+    {
+      "rule": "username-enumeration",
+      "title": "Username enumeration from 192.0.2.77",
+      "severity": "medium",
+      "summary": "192.0.2.77 tried 15 usernames that do not exist on this host within 60 minutes.",
+      "recommendation": "Block the source and consider fail2ban with a low retry count; nonexistent usernames should not be confirmed by the login prompt.",
+      "evidence": [
+        {
+          "source": "auth.log",
+          "line": 59,
+          "time": "2026-12-10T04:10:00+02:00",
+          "text": "Dec 10 04:10:00 web01 sshd[1600]: Failed password for invalid user test0 from 192.0.2.77 port 47000 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 60,
+          "time": "2026-12-10T04:10:06+02:00",
+          "text": "Dec 10 04:10:06 web01 sshd[1600]: Failed password for invalid user test1 from 192.0.2.77 port 47001 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 61,
+          "time": "2026-12-10T04:10:12+02:00",
+          "text": "Dec 10 04:10:12 web01 sshd[1600]: Failed password for invalid user test2 from 192.0.2.77 port 47002 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 62,
+          "time": "2026-12-10T04:10:18+02:00",
+          "text": "Dec 10 04:10:18 web01 sshd[1600]: Failed password for invalid user test3 from 192.0.2.77 port 47003 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 63,
+          "time": "2026-12-10T04:10:24+02:00",
+          "text": "Dec 10 04:10:24 web01 sshd[1600]: Failed password for invalid user test4 from 192.0.2.77 port 47004 ssh2"
+        },
+        {
+          "source": "auth.log",
+          "line": 64,
+          "time": "2026-12-10T04:10:30+02:00",
+          "text": "Dec 10 04:10:30 web01 sshd[1600]: Failed password for invalid user test5 from 192.0.2.77 port 47005 ssh2"
+        }
+      ],
+      "details": {
+        "src_ip": "192.0.2.77",
+        "usernames": [
+          "test0",
+          "test1",
+          "test10",
+          "test11",
+          "test12",
+          "test13",
+          "test14",
+          "test2",
+          "test3",
+          "test4",
+          "test5",
+          "test6",
+          "test7",
+          "test8",
+          "test9"
+        ],
+        "location": "United-States/Ashburn"
+      }
+    },
+    {
+      "rule": "web-login-brute-force",
+      "title": "Web login brute force from 198.51.100.23",
+      "severity": "medium",
+      "summary": "28 rejected requests (401/403) to login pages from 198.51.100.23, 28 of them inside 10 minutes.",
+      "recommendation": "Rate-limit the login endpoint at the web server or WAF, add a captcha or lockout, and block the source if the traffic is not legitimate.",
+      "evidence": [
+        {
+          "source": "access.log",
+          "line": 1,
+          "time": "2026-12-10T04:00:00+02:00",
+          "text": "198.51.100.23 - - [10/Dec/2026:04:00:00 +0200] \"POST /wp-login.php HTTP/1.1\" 401 512 \"-\" \"python-requests/2.31\""
+        },
+        {
+          "source": "access.log",
+          "line": 2,
+          "time": "2026-12-10T04:00:07+02:00",
+          "text": "198.51.100.23 - - [10/Dec/2026:04:00:07 +0200] \"POST /wp-login.php HTTP/1.1\" 401 512 \"-\" \"python-requests/2.31\""
+        },
+        {
+          "source": "access.log",
+          "line": 3,
+          "time": "2026-12-10T04:00:14+02:00",
+          "text": "198.51.100.23 - - [10/Dec/2026:04:00:14 +0200] \"POST /wp-login.php HTTP/1.1\" 401 512 \"-\" \"python-requests/2.31\""
+        },
+        {
+          "source": "access.log",
+          "line": 4,
+          "time": "2026-12-10T04:00:21+02:00",
+          "text": "198.51.100.23 - - [10/Dec/2026:04:00:21 +0200] \"POST /wp-login.php HTTP/1.1\" 401 512 \"-\" \"python-requests/2.31\""
+        },
+        {
+          "source": "access.log",
+          "line": 5,
+          "time": "2026-12-10T04:00:28+02:00",
+          "text": "198.51.100.23 - - [10/Dec/2026:04:00:28 +0200] \"POST /wp-login.php HTTP/1.1\" 401 512 \"-\" \"python-requests/2.31\""
+        },
+        {
+          "source": "access.log",
+          "line": 6,
+          "time": "2026-12-10T04:00:35+02:00",
+          "text": "198.51.100.23 - - [10/Dec/2026:04:00:35 +0200] \"POST /wp-login.php HTTP/1.1\" 401 512 \"-\" \"python-requests/2.31\""
+        }
+      ],
+      "details": {
+        "src_ip": "198.51.100.23",
+        "rejected": 28,
+        "peak_in_window": 28,
+        "paths": [
+          "/wp-login.php"
+        ],
+        "location": "Germany/Frankfurt"
+      }
+    }
+  ],
+  "top_sources": [
+    {
+      "src_ip": "203.0.113.45",
+      "failures": 35,
+      "logins": 0,
+      "usernames": [
+        "root"
+      ]
+    },
+    {
+      "src_ip": "192.0.2.77",
+      "failures": 22,
+      "logins": 0,
+      "usernames": [
+        "test0",
+        "test1",
+        "test10",
+        "test11",
+        "test12",
+        "test13",
+        "test14",
+        "test15",
+        "test16",
+        "test17"
+      ]
+    },
+    {
+      "src_ip": "198.51.100.23",
+      "failures": 12,
+      "logins": 0,
+      "usernames": [
+        "ahmed",
+        "dina",
+        "hala",
+        "hassan",
+        "karim",
+        "mona",
+        "nour",
+        "omar",
+        "salma",
+        "sara"
+      ]
+    },
+    {
+      "src_ip": "45.77.1.9",
+      "failures": 5,
+      "logins": 2,
+      "usernames": [
+        "deploy"
+      ]
+    },
+    {
+      "src_ip": "45.70.10.9",
+      "failures": 1,
+      "logins": 0,
+      "usernames": [
+        "admin"
+      ]
+    },
+    {
+      "src_ip": "45.71.11.9",
+      "failures": 1,
+      "logins": 0,
+      "usernames": [
+        "admin"
+      ]
+    },
+    {
+      "src_ip": "45.72.12.9",
+      "failures": 1,
+      "logins": 0,
+      "usernames": [
+        "admin"
+      ]
+    },
+    {
+      "src_ip": "45.73.13.9",
+      "failures": 1,
+      "logins": 0,
+      "usernames": [
+        "admin"
+      ]
+    },
+    {
+      "src_ip": "45.74.14.9",
+      "failures": 1,
+      "logins": 0,
+      "usernames": [
+        "admin"
+      ]
+    },
+    {
+      "src_ip": "45.75.15.9",
+      "failures": 1,
+      "logins": 0,
+      "usernames": [
+        "admin"
+      ]
+    }
+  ],
+  "settings": {
+    "window": 600,
+    "brute_threshold": 10,
+    "spray_users": 10,
+    "spray_window": 3600,
+    "distributed_ips": 8,
+    "success_window": 1800,
+    "web_threshold": 20,
+    "enum_users": 15,
+    "travel_window": 60
+  },
+  "baseline_used": null
+}

@@ -1,0 +1,91 @@
+Dec 10 03:00:00 web01 sshd[1101]: Accepted publickey for deploy from 10.20.0.14 port 51122 ssh2: RSA SHA256:abc
+Dec 10 03:05:00 web01 sshd[1105]: Accepted publickey for git from 10.20.0.9 port 51130 ssh2: ED25519 SHA256:def
+Dec 10 03:20:00 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40000 ssh2
+Dec 10 03:20:09 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40001 ssh2
+Dec 10 03:20:18 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40002 ssh2
+Dec 10 03:20:27 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40003 ssh2
+Dec 10 03:20:36 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40004 ssh2
+Dec 10 03:20:45 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40005 ssh2
+Dec 10 03:20:54 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40006 ssh2
+Dec 10 03:21:03 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40007 ssh2
+Dec 10 03:21:12 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40008 ssh2
+Dec 10 03:21:21 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40009 ssh2
+Dec 10 03:21:30 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40010 ssh2
+Dec 10 03:21:39 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40011 ssh2
+Dec 10 03:21:48 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40012 ssh2
+Dec 10 03:21:57 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40013 ssh2
+Dec 10 03:22:06 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40014 ssh2
+Dec 10 03:22:15 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40015 ssh2
+Dec 10 03:22:24 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40016 ssh2
+Dec 10 03:22:33 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40017 ssh2
+Dec 10 03:22:42 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40018 ssh2
+Dec 10 03:22:51 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40019 ssh2
+Dec 10 03:23:00 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40020 ssh2
+Dec 10 03:23:09 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40021 ssh2
+Dec 10 03:23:18 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40022 ssh2
+Dec 10 03:23:27 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40023 ssh2
+Dec 10 03:23:36 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40024 ssh2
+Dec 10 03:23:45 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40025 ssh2
+Dec 10 03:23:54 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40026 ssh2
+Dec 10 03:24:03 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40027 ssh2
+Dec 10 03:24:12 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40028 ssh2
+Dec 10 03:24:21 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40029 ssh2
+Dec 10 03:24:30 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40030 ssh2
+Dec 10 03:24:39 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40031 ssh2
+Dec 10 03:24:48 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40032 ssh2
+Dec 10 03:24:57 web01 sshd[1200]: Failed password for root from 203.0.113.45 port 40033 ssh2
+Dec 10 03:26:00 web01 sshd[1299]: error: maximum authentication attempts exceeded for root from 203.0.113.45 port 41234 ssh2 [preauth]
+Dec 10 03:40:00 web01 sshd[1400]: Failed password for ahmed from 198.51.100.23 port 45000 ssh2
+Dec 10 03:40:12 web01 sshd[1400]: Failed password for mona from 198.51.100.23 port 45001 ssh2
+Dec 10 03:40:24 web01 sshd[1400]: Failed password for sara from 198.51.100.23 port 45002 ssh2
+Dec 10 03:40:36 web01 sshd[1400]: Failed password for omar from 198.51.100.23 port 45003 ssh2
+Dec 10 03:40:48 web01 sshd[1400]: Failed password for hassan from 198.51.100.23 port 45004 ssh2
+Dec 10 03:41:00 web01 sshd[1400]: Failed password for nour from 198.51.100.23 port 45005 ssh2
+Dec 10 03:41:12 web01 sshd[1400]: Failed password for youssef from 198.51.100.23 port 45006 ssh2
+Dec 10 03:41:24 web01 sshd[1400]: Failed password for karim from 198.51.100.23 port 45007 ssh2
+Dec 10 03:41:36 web01 sshd[1400]: Failed password for salma from 198.51.100.23 port 45008 ssh2
+Dec 10 03:41:48 web01 sshd[1400]: Failed password for hala from 198.51.100.23 port 45009 ssh2
+Dec 10 03:42:00 web01 sshd[1400]: Failed password for tarek from 198.51.100.23 port 45010 ssh2
+Dec 10 03:42:12 web01 sshd[1400]: Failed password for dina from 198.51.100.23 port 45011 ssh2
+Dec 10 03:50:00 web01 sshd[1500]: Failed password for admin from 45.70.10.9 port 46000 ssh2
+Dec 10 03:50:20 web01 sshd[1500]: Failed password for admin from 45.71.11.9 port 46001 ssh2
+Dec 10 03:50:40 web01 sshd[1500]: Failed password for admin from 45.72.12.9 port 46002 ssh2
+Dec 10 03:51:00 web01 sshd[1500]: Failed password for admin from 45.73.13.9 port 46003 ssh2
+Dec 10 03:51:20 web01 sshd[1500]: Failed password for admin from 45.74.14.9 port 46004 ssh2
+Dec 10 03:51:40 web01 sshd[1500]: Failed password for admin from 45.75.15.9 port 46005 ssh2
+Dec 10 03:52:00 web01 sshd[1500]: Failed password for admin from 45.76.16.9 port 46006 ssh2
+Dec 10 03:52:20 web01 sshd[1500]: Failed password for admin from 45.77.17.9 port 46007 ssh2
+Dec 10 03:52:40 web01 sshd[1500]: Failed password for admin from 45.78.18.9 port 46008 ssh2
+Dec 10 04:10:00 web01 sshd[1600]: Failed password for invalid user test0 from 192.0.2.77 port 47000 ssh2
+Dec 10 04:10:06 web01 sshd[1600]: Failed password for invalid user test1 from 192.0.2.77 port 47001 ssh2
+Dec 10 04:10:12 web01 sshd[1600]: Failed password for invalid user test2 from 192.0.2.77 port 47002 ssh2
+Dec 10 04:10:18 web01 sshd[1600]: Failed password for invalid user test3 from 192.0.2.77 port 47003 ssh2
+Dec 10 04:10:24 web01 sshd[1600]: Failed password for invalid user test4 from 192.0.2.77 port 47004 ssh2
+Dec 10 04:10:30 web01 sshd[1600]: Failed password for invalid user test5 from 192.0.2.77 port 47005 ssh2
+Dec 10 04:10:36 web01 sshd[1600]: Failed password for invalid user test6 from 192.0.2.77 port 47006 ssh2
+Dec 10 04:10:42 web01 sshd[1600]: Failed password for invalid user test7 from 192.0.2.77 port 47007 ssh2
+Dec 10 04:10:48 web01 sshd[1600]: Failed password for invalid user test8 from 192.0.2.77 port 47008 ssh2
+Dec 10 04:10:54 web01 sshd[1600]: Failed password for invalid user test9 from 192.0.2.77 port 47009 ssh2
+Dec 10 04:11:00 web01 sshd[1600]: Failed password for invalid user test10 from 192.0.2.77 port 47010 ssh2
+Dec 10 04:11:06 web01 sshd[1600]: Failed password for invalid user test11 from 192.0.2.77 port 47011 ssh2
+Dec 10 04:11:12 web01 sshd[1600]: Failed password for invalid user test12 from 192.0.2.77 port 47012 ssh2
+Dec 10 04:11:18 web01 sshd[1600]: Failed password for invalid user test13 from 192.0.2.77 port 47013 ssh2
+Dec 10 04:11:24 web01 sshd[1600]: Failed password for invalid user test14 from 192.0.2.77 port 47014 ssh2
+Dec 10 04:11:30 web01 sshd[1600]: Failed password for invalid user test15 from 192.0.2.77 port 47015 ssh2
+Dec 10 04:11:36 web01 sshd[1600]: Failed password for invalid user test16 from 192.0.2.77 port 47016 ssh2
+Dec 10 04:11:42 web01 sshd[1600]: Failed password for invalid user test17 from 192.0.2.77 port 47017 ssh2
+Dec 10 04:11:48 web01 sshd[1600]: Failed password for invalid user test18 from 192.0.2.77 port 47018 ssh2
+Dec 10 04:11:54 web01 sshd[1600]: Failed password for invalid user test19 from 192.0.2.77 port 47019 ssh2
+Dec 10 04:12:00 web01 sshd[1600]: Failed password for invalid user test20 from 192.0.2.77 port 47020 ssh2
+Dec 10 04:12:06 web01 sshd[1600]: Failed password for invalid user test21 from 192.0.2.77 port 47021 ssh2
+Dec 10 04:30:00 web01 sshd[1700]: Failed password for deploy from 45.77.1.9 port 48000 ssh2
+Dec 10 04:30:30 web01 sshd[1700]: Failed password for deploy from 45.77.1.9 port 48001 ssh2
+Dec 10 04:31:00 web01 sshd[1700]: Failed password for deploy from 45.77.1.9 port 48002 ssh2
+Dec 10 04:31:30 web01 sshd[1700]: Failed password for deploy from 45.77.1.9 port 48003 ssh2
+Dec 10 04:32:00 web01 sshd[1700]: Failed password for deploy from 45.77.1.9 port 48004 ssh2
+Dec 10 04:33:00 web01 sshd[1710]: Accepted password for deploy from 45.77.1.9 port 48100 ssh2
+Dec 10 04:35:00 web01 sshd[1711]: Accepted password for root from 45.77.1.9 port 48101 ssh2
+Dec 10 04:40:00 web01 sudo:    deploy : 3 incorrect password attempts ; TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/systemctl restart nginx
+Dec 10 04:41:00 web01 sudo:    deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/apt update
+Dec 10 04:42:00 web01 su[1801]: FAILED SU (to root) deploy on pts/0
+Dec 10 05:00:00 web01 sshd[1900]: Accepted publickey for mona from 197.32.10.5 port 50222 ssh2: RSA SHA256:xyz
